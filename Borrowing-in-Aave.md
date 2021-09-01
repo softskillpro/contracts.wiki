@@ -34,34 +34,34 @@ So we need to pass following arguments when borrow
 1. Deposit
 function Borrow() public {
 
-// Retrieve LendingPool address
-LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); 
-LendingPool lendingPool = LendingPool(provider.getLendingPool());
+    // Retrieve LendingPool address
+    LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); 
+    LendingPool lendingPool = LendingPool(provider.getLendingPool());
 
-// Input variables
-address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3);
-uint256 amount = 1000 * 1e18;
-uint16 referral = 0;
+    // Input variables
+    address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3);
+    uint256 amount = 1000 * 1e18;
+    uint16 referral = 0;
 
-// Step1
-// Approve LendingPool contract to move your DAI
-IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
-lendingPool.deposit(daiAddress, amount, this, referral);
+    // Step1
+    // Approve LendingPool contract to move your DAI
+    IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
+    lendingPool.deposit(daiAddress, amount, this, referral);
 
-// Step2
-//Calculate maximum amount to borrow based on availableBorrowsETH and IPriceOracleGetterAave.
-//(availableBorrowsETH from ILendingPool.getUserAccountData())
+    // Step2
+    //Calculate maximum amount to borrow based on availableBorrowsETH and IPriceOracleGetterAave.
+    //(availableBorrowsETH from ILendingPool.getUserAccountData())
 
-// Step3
-lendingPool.borrow(batAddress, amount, rateMode, referral, this);
+    // Step3
+    lendingPool.borrow(batAddress, amount, rateMode, referral, this);
 
 }
 
 function repay() public {
-// Step4
-lendingPool.repay(batAddress, amount, variableRate, this);
-// Step5 
-lendingPool.withdraw(daiAddres, amount, this);
+    // Step4
+    lendingPool.repay(batAddress, amount, variableRate, this);
+    // Step5 
+    lendingPool.withdraw(daiAddres, amount, this);
 }
 
 ```
