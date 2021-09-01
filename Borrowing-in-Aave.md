@@ -57,7 +57,7 @@ function Borrow() public {
 
 function repay() public {
     // Step4
-    lendingPool.repay(batAddress, amount, variableRate, address(this));
+    lendingPool.repay(batAddress, borrowAmount, variableRate, address(this));
     // Step5 
     lendingPool.withdraw(daiAddres, amount, address(this));
 }
