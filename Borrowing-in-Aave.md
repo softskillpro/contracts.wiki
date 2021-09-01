@@ -49,7 +49,8 @@ IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
 lendingPool.deposit(daiAddress, amount, this, referral);
 
 // Step2
-//Calculate maximum amount to borrow
+//Calculate maximum amount to borrow based on availableBorrowsETH and IPriceOracleGetterAave.
+//(availableBorrowsETH from ILendingPool.getUserAccountData())
 
 // Step3
 lendingPool.borrow(batAddress, amount, rateMode, referral, this);
