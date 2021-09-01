@@ -1,8 +1,20 @@
 For lending and borrowing in Aave, we can use LendingPool
 https://docs.aave.com/developers/the-core-protocol/lendingpool
 
-Methods
+What is aToken? 
+```
+aTokens are interest-bearing tokens that are minted and burned upon deposit and withdraw. The aTokens' value is pegged to the value of the corresponding deposited asset at a 1:1 ratio, and can be safely stored, transferred or traded. All interest collected by the aTokens reserves are distributed to aTokens holders directly by continuously increasing their wallet balance. 
+```
 
+What is Debt tokens?
+```
+Debt tokensare interest-accruing tokens that are minted and burned on borrow and repay, representing the debt owed by the token holder. There are 2 types of debt tokens:
+Stable debt tokens, representing a debt to the protocol with a stable interest rate
+Variable debt tokens, representing a debt to the protocol with a variable interest rate
+Methods
+```
+
+# Methods
 1. deposit()
 ```
 function deposit(address asset, uint256 amount, address onBehalfOf, uint16 referralCode)
