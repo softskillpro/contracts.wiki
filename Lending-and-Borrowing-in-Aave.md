@@ -1,5 +1,4 @@
-For lending and borrowing in Aave, we can use LendingPool
-[LendingPool](https://docs.aave.com/developers/the-core-protocol/lendingpool)
+For lending and borrowing in Aave, we can use [LendingPool]
 https://docs.aave.com/developers/guides/credit-delegation (optional)
 
 What is aToken? 
