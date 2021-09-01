@@ -1,8 +1,7 @@
 For lending and borrowing in Aave, we can use LendingPool or CreditDelegation
 
+# LendingPool
 https://docs.aave.com/developers/the-core-protocol/lendingpool
-
-https://docs.aave.com/developers/guides/credit-delegation
 
 What is aToken? 
 ```
@@ -19,7 +18,7 @@ There are 2 types of debt tokens:
 * Variable debt tokens, representing a debt to the protocol with a variable interest rate
 ```
 
-# Methods
+## Methods
 1. deposit()
 ```
 function deposit(address asset, uint256 amount, address onBehalfOf, uint16 referralCode)
@@ -140,4 +139,10 @@ address userAddress = /*users_address*/;
 IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount); // Approve LendingPool contract
 lendingPool.repay(daiAddres, amount, variableRate, userAddress);
 ```
+
+# CreditDelegation
+https://docs.aave.com/developers/guides/credit-delegation
+## Example code via Credit Delegation
+https://github.com/aave/code-examples-protocol/blob/main/V2/Credit%20Delegation/MyV2CreditDelegation.sol
+
 
