@@ -39,29 +39,27 @@ function Borrow() public {
     LendingPool lendingPool = LendingPool(provider.getLendingPool());
 
     // Input variables
-    address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3);
-    uint256 amount = 1000 * 1e18;
     uint16 referral = 0;
 
     // Step1
     // Approve LendingPool contract to move your DAI
     IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
-    lendingPool.deposit(daiAddress, amount, this, referral);
+    lendingPool.deposit(daiAddress, amount, address(this), referral);
 
     // Step2
     //Calculate maximum amount to borrow based on availableBorrowsETH and IPriceOracleGetterAave.
     //(availableBorrowsETH from ILendingPool.getUserAccountData())
 
     // Step3
-    lendingPool.borrow(batAddress, amount, rateMode, referral, this);
+    lendingPool.borrow(batAddress, borrowAmount, rateMode, referral, address(this));
 
 }
 
 function repay() public {
     // Step4
-    lendingPool.repay(batAddress, amount, variableRate, this);
+    lendingPool.repay(batAddress, amount, variableRate, address(this));
     // Step5 
-    lendingPool.withdraw(daiAddres, amount, this);
+    lendingPool.withdraw(daiAddres, amount, address(this));
 }
 
 ```
