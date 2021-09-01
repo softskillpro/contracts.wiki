@@ -58,7 +58,14 @@ address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3);
 uint256 amount = 1000 * 1e18;
 
 //Withdraw 1000 DAI
+// If withdrawing own
 lendingPool.withdraw(daiAddress, amount, msg.sender);
+
+/// If withdrawing other address
+address userAddress = /*users_address*/;
+IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount); // Approve LendingPool contract
+lendingPool.withdraw(daiAddres, amount, userAddress);
+```
 
 3. borrow()
 ```
