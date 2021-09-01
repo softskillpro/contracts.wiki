@@ -52,13 +52,13 @@ lendingPool.deposit(daiAddress, amount, msg.sender, referral);
 //Calculate maximum amount to borrow
 
 // Step3
-lendingPool.borrow(daiAddress, amount, rateMode, referral, msg.sender);
+lendingPool.borrow(batAddress, amount, rateMode, referral, msg.sender);
 
 }
 
 function repay() public {
 // Step4
-lendingPool.repay(daiAddress, amount, variableRate, msg.sender);
+lendingPool.repay(batAddress, amount, variableRate, msg.sender);
 // Step5 
 lendingPool.withdraw(daiAddres, amount, userAddress);
 }
