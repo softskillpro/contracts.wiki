@@ -10,10 +10,10 @@ If you want to borrow as much as possible, you need to get the collateral factor
 4. **Borrow**
 You call borrow function of CToken(correspond to the token you want to borrow).
 For example, if you borrow bat token, you should call `cBat.borrow(amount);`
-5. Repay token  
+5. **Repay tokens**  
 Repay the tokens that you borrowed, interests should be included.
 `cBat.repayBorrow(amount);`
-6. Redeem Collateral(Optional)  
+6. **Redeem Collateral**(Optional)  
 
 
 ## What will we need for borrowing?
