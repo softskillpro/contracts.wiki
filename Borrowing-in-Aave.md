@@ -46,21 +46,21 @@ uint16 referral = 0;
 // Step1
 // Approve LendingPool contract to move your DAI
 IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
-lendingPool.deposit(daiAddress, amount, msg.sender, referral);
+lendingPool.deposit(daiAddress, amount, this, referral);
 
 // Step2
 //Calculate maximum amount to borrow
 
 // Step3
-lendingPool.borrow(batAddress, amount, rateMode, referral, msg.sender);
+lendingPool.borrow(batAddress, amount, rateMode, referral, this);
 
 }
 
 function repay() public {
 // Step4
-lendingPool.repay(batAddress, amount, variableRate, msg.sender);
+lendingPool.repay(batAddress, amount, variableRate, this);
 // Step5 
-lendingPool.withdraw(daiAddres, amount, userAddress);
+lendingPool.withdraw(daiAddres, amount, this);
 }
 
 ```
