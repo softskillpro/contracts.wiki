@@ -1,4 +1,5 @@
 For lending and borrowing in Aave, we can use LendingPool
+https://docs.aave.com/developers/the-core-protocol/lendingpool
 
 Methods
 
@@ -10,7 +11,7 @@ function deposit(address asset, uint256 amount, address onBehalfOf, uint16 refer
 Deposits a certain amount of an asset into the protocol, minting the same amount of corresponding aTokens, and transferring them to the onBehalfOf address.
 When users deposit the tokens, they will receive aTokens which are 1:1 redeemable for the deposited token. 
 
-for example: , BNB deposits
+for example:
 ```
 // Import interface for BNB standard
 import "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol";
@@ -18,11 +19,11 @@ import "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol";
 // ... rest of your contract ...
 
 // Retrieve LendingPool address
-LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0xCc0479a98cC66E85806D0Cd7970d6e07f77Fd633)); // mainnet address
+LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); 
 LendingPool lendingPool = LendingPool(provider.getLendingPool());
 
 // Input variables
-address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3); // mainnet DAI
+address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3);
 uint256 amount = 1000 * 1e18;
 uint16 referral = 0;
 
@@ -30,7 +31,7 @@ uint16 referral = 0;
 IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
 
 // Deposit 1000 DAI
-lendingPool.deposit(daiAddress, amount, referral);
+lendingPool.deposit(daiAddress, amount, msg.sender, referral);
 ```
 
 2. borrow()
@@ -44,7 +45,7 @@ Before borrowing, the user must have deposited enough collateral to cover the lo
 for example :
 ```
 /// Retrieve LendingPool address
-LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0xCc0479a98cC66E85806D0Cd7970d6e07f77Fd633)); // mainnet address 
+LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); // mainnet address 
 LendingPool lendingPool = LendingPool(provider.getLendingPool());
 
 /// Input variables
