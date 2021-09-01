@@ -17,7 +17,7 @@ There are 2 types of debt tokens:
 * Stable debt tokens, representing a debt to the protocol with a stable interest rate
 * Variable debt tokens, representing a debt to the protocol with a variable interest rate
 ```
-
+We can call deposit(), borrow() functions for lending or borrowing.
 ## Methods
 1. deposit()
 ```
