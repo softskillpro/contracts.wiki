@@ -63,3 +63,5 @@ function repay() public {
 }
 
 ```
+## FlashLoan
+Aave provides flashloan while compound does not.
