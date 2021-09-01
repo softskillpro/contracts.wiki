@@ -19,14 +19,15 @@ You can call withdraw() function of LendingPool from Aave
 1. LendingPool (LendingPool Smart contract)
 2. aToken (interest-bearing token), 
 3. debt Token (nterest-accruing token)
-4. PriceFeed (if you want to borrow maximum amount of tokens)
+4. IPriceOracleGetterAave (if you want to borrow maximum amount of tokens)
 
 So we need to pass following arguments when borrow
 1. **sourceToken** (Token address to be used for collateral)  
 2. **borrowToken** (Token address you want to borrow)  
-3. **LendingPool address**  
+3. **LendingPoolAddressesProvider**  
 4. **amounts for collateral**  
-5. **amounts to borrow** 
+5. **amounts to borrow/calculate maximum amount** 
+6. **IPriceOracleGetterAave address for borrow amount calculation** 
 
 ## Sample Code:
 ```
