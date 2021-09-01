@@ -34,22 +34,48 @@ IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount);
 lendingPool.deposit(daiAddress, amount, msg.sender, referral);
 ```
 
-2. borrow()
+2. withdraw()
+```
+function withdraw(address asset, uint256 amount, address to)
+```
+
+Withdraws amount of the underlying asset, i.e. redeems the underlying token and burns the aTokens.
+Note: When withdrawing to another address, msg.sender should have a Token that will be burned by lendingPool .
+
+for example:
+```
+// Import interface for BNB standard
+import "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol";
+
+// ... rest of your contract ...
+
+// Retrieve LendingPool address
+LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); 
+LendingPool lendingPool = LendingPool(provider.getLendingPool());
+
+// Input variables
+address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3);
+uint256 amount = 1000 * 1e18;
+
+//Withdraw 1000 DAI
+lendingPool.withdraw(daiAddress, amount, msg.sender);
+
+3. borrow()
 ```
 function borrow(address asset, uint256 amount, uint256 interestRateMode, uint16 referralCode, address onBehalfOf)
 ```
 
 Borrows amount of asset with interestRateMode, sending the amount to msg.sender, with the debt being incurred by onBehalfOf. 
-Before borrowing, the user must have deposited enough collateral to cover the loan amount.
+Note: onBehalfOf must have enough collateral via deposit(). 
 
 for example :
 ```
 /// Retrieve LendingPool address
-LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); // mainnet address 
+LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8));  
 LendingPool lendingPool = LendingPool(provider.getLendingPool());
 
 /// Input variables
-address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3); // mainnet DAI
+address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3); 
 uint256 amount = 1000 * 1e18;
 
 /// 1 is stable rate, 2 is variable rate
@@ -60,7 +86,7 @@ uint256 referral = 0;
 lendingPool.borrow(daiAddress, amount, variableRate, referral, msg.sender);
 ```
 
-3. repay()
+4. repay()
 ```
 function repay(address asset, uint256 amount, uint256 rateMode, address onBehalfOf)
 ```
@@ -73,19 +99,19 @@ for example :
 import "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol";
 
 /// Retrieve LendingPool address
-LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0xCc0479a98cC66E85806D0Cd7970d6e07f77Fd633)); // mainnet address 
+LendingPoolAddressesProvider provider = LendingPoolAddressesProvider(address(0x24a42fD28C976A61Df5D00D0599C34c4f90748c8)); 
 LendingPool lendingPool = LendingPool(provider.getLendingPool());
 
 /// Input variables
-address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3); // mainnet DAI
+address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3); 
 uint256 amount = 1000 * 1e18;
 
 /// If repaying own loan
-lendingPool.repay(daiAddress, amount, msg.sender);
+lendingPool.repay(daiAddress, amount, 1, msg.sender);
 
 /// If repaying on behalf of someone else
 address userAddress = /*users_address*/;
 IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount); // Approve LendingPool contract
-lendingPool.repay(daiAddres, amount, userAddress);
+lendingPool.repay(daiAddres, amount, 1, userAddress);
 ```
 
