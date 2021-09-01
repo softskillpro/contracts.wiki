@@ -126,13 +126,15 @@ LendingPool lendingPool = LendingPool(provider.getLendingPool());
 /// Input variables
 address daiAddress = address(0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3); 
 uint256 amount = 1000 * 1e18;
+/// 1 is stable rate, 2 is variable rate
+uint256 variableRate = 2;
 
 /// If repaying own loan
-lendingPool.repay(daiAddress, amount, 1, msg.sender);
+lendingPool.repay(daiAddress, amount, variableRate, msg.sender);
 
 /// If repaying on behalf of someone else
 address userAddress = /*users_address*/;
 IERC20(daiAddress).approve(provider.getLendingPoolCore(), amount); // Approve LendingPool contract
-lendingPool.repay(daiAddres, amount, 1, userAddress);
+lendingPool.repay(daiAddres, amount, variableRate, userAddress);
 ```
 
